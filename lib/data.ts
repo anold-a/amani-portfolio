@@ -1,4 +1,4 @@
-import { MapPin, Cpu, Shuffle, Terminal } from "lucide-react";
+import { MapPin, Cpu, Shuffle} from "lucide-react";
 
 export const profile = {
   name: "Arnold Amani",
@@ -34,20 +34,27 @@ export const profile = {
 export type Experience = {
   id: string;
   period: string;
+  duration?: string;
   role: string;
   company?: string;
   location?: string;
+  workMode?: string;
+  employmentType?: string;
   current?: boolean;
-  points: string[]; 
+  points: string[];
   tags?: string[];
 };
+
 export const experience: Experience[] = [
   {
     id: "001",
     period: "2026 - Present",
+    duration: "Ongoing",
     role: "Freelancing Gigs",
     company: "Dev.io",
-    location: "Nyeri, Kenya (Remote)",
+    location: "Nyeri, Kenya",
+    workMode: "Remote",
+    employmentType: "Freelance",
     current: true,
     points: [
       "Plan, build and deploy **full-stack web apps** on my own, from the first commit to a live site.",
@@ -62,33 +69,39 @@ export const experience: Experience[] = [
     role: "Full-Stack Developer",
     company: "Tractor Online Store",
     location: "Nairobi, Kenya",
+    workMode: "Remote",
+    employmentType: "Project",
     points: [
       "Built a **marketplace for second-hand agricultural equipment** from scratch.",
       "Implemented **video previews**, secure payments and product management.",
       "Designed the **Prisma and PostgreSQL schema** for products and users.",
     ],
-    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
+    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Tailwind CSS"],
   },
   {
     id: "003",
     period: "Sep 2024 - Feb 2025",
+    duration: "6 months",
     role: "Collaborative IT Team Member",
     company: "McDorcis Solutions",
     location: "Nairobi, Kenya",
+    workMode: "On-site",
+    employmentType: "Internship",
     points: [
       "Helped build an **online storefront** with product listing, search and authentication.",
       "Used **dynamic routing and server-side rendering** to improve performance and SEO.",
       "Took part in **code reviews** with senior developers.",
     ],
-    tags: ["Next.js", "JavaScript", "SSR", "Code Review"],
+    tags: ["Next.js", "JavaScript", "SSR", "Code Review", "Git", "GitHub"],
   },
   {
     id: "004",
     period: "Sep 2024",
     role: "Software Development Certificate",
     company: "Power Learn Project",
+    employmentType: "Certification",
     points: ["Completed hands-on training in **software development fundamentals**."],
-    tags: ["JavaScript", "Git"],
+    tags: ["JavaScript", "Git", "GitHub"],
   },
   {
     id: "005",
@@ -96,7 +109,9 @@ export const experience: Experience[] = [
     role: "BTech, Business Information Technology",
     company: "JKUAT",
     location: "Nairobi, Kenya",
+    employmentType: "Degree",
     points: ["Studied **information systems, business and supply chain**."],
+    tags: ["Information Systems", "Databases", "Business Analysis"],
   },
 ];
 
@@ -107,14 +122,15 @@ stack: string[];
 href: string;
 image?: string;
 github?: string;
+year:string;
 
 };
 
 export const projects: Project[] = [
-  { name: "Job Pulse",image: "/job-pulse.jpeg", desc: "Job application tracker with a user-friendly UI, filters and charts.", stack: ["Next.js", "Tailwind"],href: "https://job-pulse-psi-seven.vercel.app/",github:"https://github.com/anold-a/job-pulse.git"},
-  { name: "SmartSeason",image: "/smart-season.jpeg", desc: "Role-based crop field monitoring system.", stack: ["Next.js", "Prisma", "TypeScript"], href: "https://farm-flow-mu.vercel.app/",github:"https://github.com/anold-a/farm-flow.git"},
-  { name: "Agri-online-marketplace",image: "/market-place.jpeg", desc: "An online market place where farmers can search,market, negotiate and trade  agriculture equipments", stack: ["Next.js", "Prisma","PostgreSQL", "TypeScript"], href: "https://farm-flow-mu.vercel.app/",github:"https://github.com/anold-a/tractor-online-store"},
-  { name: "School-management-system",image: "/ikonex.jpeg", desc: "A school system built for managing students, class streams, subjects, scores and generating PDF report cards.", stack: ["HTML","CSS", "JavaScript", "Node.js + Express.js","MySQL"], href: "https://github.com/anold-a/ikonex-school-management-application-",github:"https://github.com/anold-a/ikonex-school-management-application-"},
+  { name: "Job Pulse",year:"2026",image: "/job-pulse.jpeg", desc: "Job application tracker with a user-friendly UI, filters and charts.", stack: ["Next.js", "Tailwind"],href: "https://job-pulse-psi-seven.vercel.app/",github:"https://github.com/anold-a/job-pulse.git"},
+  { name: "SmartSeason",year:"2026",image: "/smart-season.jpeg", desc: "Role-based crop field monitoring system.", stack: ["Next.js", "Prisma", "TypeScript"], href: "https://farm-flow-mu.vercel.app/",github:"https://github.com/anold-a/farm-flow.git"},
+  { name: "Agri-online-marketplace",year:"2025",image: "/market-place.jpeg", desc: "An online market place where farmers can search,market, negotiate and trade  agriculture equipments", stack: ["Next.js", "Prisma","PostgreSQL", "TypeScript"], href: "https://farm-flow-mu.vercel.app/",github:"https://github.com/anold-a/tractor-online-store"},
+  { name: "School-management-system",year:"2024",image: "/ikonex.jpeg", desc: "A school system built for managing students, class streams, subjects, scores and generating PDF report cards.", stack: ["HTML","CSS", "JavaScript", "Node.js + Express.js","MySQL"], href: "https://github.com/anold-a/ikonex-school-management-application-",github:"https://github.com/anold-a/ikonex-school-management-application-"},
   
 
   
