@@ -1,12 +1,13 @@
-"use client"
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Clock, MapPin } from "lucide-react";
-import SharedUI from "@/components/layout/SharedUI";
-import Reveal from "@/components/layout/Reveal";
+import { MapPin } from "lucide-react";
 import { experience } from "@/lib/data";
 
+const AUTO_SCROLL = true;
+const AUTO_MS = 6000; 
+const IDLE_MS = 8000; 
 
 function RichText({ text }: { text: string }) {
   return (
@@ -25,129 +26,185 @@ function RichText({ text }: { text: string }) {
 }
 
 export default function Experience() {
-  const listRef = useRef<HTMLOListElement>(null);
-  const [progress, setProgress] = useState(0);
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const activeRef = useRef(0);
+  const hovering = useRef(false);
+  const lastInteract = useRef(0);
+  const [active, setActive] = useState(0);
+
+  const scrollToIndex = (i: number) => {
+    const el = itemRefs.current[i];
+    scrollerRef.current?.scrollTo({ top: el?.offsetTop ?? 0, behavior: "smooth" });
+  };
+
 
   useEffect(() => {
-    const update = () => {
-      const el = listRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const p = (window.innerHeight * 0.5 - rect.top) / rect.height;
-      setProgress(Math.min(1, Math.max(0, p)));
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    const root = scrollerRef.current;
+    if (!root) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const en of entries) {
+          if (en.isIntersecting) {
+            const i = Number((en.target as HTMLElement).dataset.i);
+            activeRef.current = i;
+            setActive(i);
+          }
+        }
+      },
+      { root, threshold: 0.6 }
+    );
+    itemRefs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
   }, []);
 
+  
+  useEffect(() => {
+    if (!AUTO_SCROLL || experience.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => {
+      if (hovering.current || Date.now() - lastInteract.current < IDLE_MS) return;
+      scrollToIndex((activeRef.current + 1) % experience.length);
+    }, AUTO_MS);
+    return () => clearInterval(id);
+  }, []);
+
+  const touch = () => (lastInteract.current = Date.now());
+
   return (
-    <SharedUI
-      id="exp"
-      index={<p className="text-2xl font-bold text-white">Career Timeline</p>}
-      scramble
-      title={<span className="text-sm text-slate-400">Selected roles, collaborations and impact</span>}
-    >
-      <ol
-        ref={listRef}
-        className="relative before:absolute before:left-5 before:top-0 before:h-full before:w-0.5 before:bg-line md:before:left-1/2 md:before:-translate-x-1/2"
+    <section id="exp" className="relative z-10 flex h-screen flex-col">
+      
+      <header className="shrink-0 border-b border-white/10 px-6 pb-6 pt-10 text-center md:px-12">
+        <h2 className="font-display text-3xl font-bold uppercase leading-tight tracking-wide text-white md:text-6xl">
+          Experience that brings <span className="text-neutral-400">ideas to life.</span>
+        </h2>
+      </header>
+
+     
+      <div
+        ref={scrollerRef}
+        onPointerEnter={() => (hovering.current = true)}
+        onPointerLeave={() => (hovering.current = false)}
+        onWheel={touch}
+        onTouchStart={touch}
+        onKeyDown={touch}
+        className="relative min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto scroll-smooth"
       >
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-5 top-0 w-0.5 bg-brand md:left-1/2 md:-translate-x-1/2"
-          style={{ height: `${progress * 100}%` }}
-        />
-
-        {experience.map((e, i) => {
-          const right = i % 2 === 1;
-          return (
-            <li
-              key={e.id}
-              className={`relative pb-10 pl-14 md:w-1/2 ${
-                right ? "md:ml-auto md:pl-12" : "md:pl-0 md:pr-12"
-              }`}
-            >
-              <span
-                className={`absolute top-0 grid size-10 place-items-center rounded-full border border-[#2b3447] bg-[#1b2130] text-white ${
-                  right ? "left-0 md:-left-5" : "left-0 md:left-auto md:-right-5"
-                }`}
+        <ol>
+          {experience.map((e, i) => {
+            const initials = (e.company ?? "").slice(0, 2).toUpperCase() || "CO";
+            return (
+              <li
+                key={e.id}
+                data-i={i}
+                ref={(el) => {
+                  itemRefs.current[i] = el;
+                }}
+                className="flex min-h-full snap-start items-center px-6 py-10 md:px-12"
               >
-                <Image src="/icon.jpeg" className="rounded-full" alt="" width={40} height={40} />
-              </span>
+                <div className="mx-auto grid w-full max-w-5xl gap-8 md:grid-cols-[1fr_2px_1.7fr] md:gap-10">
+                  {/* left: when and where */}
+                  <div className="space-y-4">
+                    <div>
+                      <h3 className="font-display text-2xl font-semibold text-white">
+                        {e.period}
+                      </h3>
+                      <p className="mt-1 text-xs text-white/50">
+                        {e.current ? "Current role" : "Completed"}
+                        {e.duration ? ` · ${e.duration}` : ""}
+                      </p>
+                    </div>
 
-              <Reveal>
-                <article className="rounded-2xl border border-[#2b3447] bg-[#1E293B] p-5 text-left shadow-lg">
-                 
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span className="rounded border border-emerald-400/40 bg-emerald-400/10 px-2 py-0.5 text-emerald-300">
-                      {e.period}
-                    </span>
-                    {e.current && (
-                      <span className="flex items-center gap-1 text-slate-400">
-                        <Clock className="size-3 text-brand" /> Current Role
+                    <div className="flex items-center gap-3">
+                      <span className="grid size-12 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 font-mono text-xs text-white/70">
+                        {initials}
                       </span>
+                      <div>
+                        <p className="text-sm font-semibold text-white">{e.company}</p>
+                        {e.location && (
+                          <p className="flex items-center gap-1 text-xs text-white/50">
+                            <MapPin className="size-3" /> {e.location}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {(e.workMode || e.employmentType) && (
+                      <p className="text-xs text-white/50">
+                        {[e.workMode, e.employmentType].filter(Boolean).join(" · ")}
+                      </p>
                     )}
                   </div>
 
-                  
-                  <h3 className="mt-3 font-display text-xl font-semibold leading-snug text-slate-100">
-                    {e.role}
-                    {e.company && (
-                      <>
-                        {" · "}
-                        <span className="text-brand">{e.company}</span>
-                      </>
-                    )}
-                  </h3>
+                  {/* timeline line with avatar */}
+                  <div className="relative hidden self-stretch bg-white/20 md:block">
+                    <span
+                      className={`absolute left-1/2 top-[62%] -translate-x-1/2 overflow-hidden rounded-full border border-white/20 bg-neutral-900 transition-all duration-500 ${
+                        active === i ? "scale-110 ring-2 ring-white/60" : "opacity-60"
+                      }`}
+                    >
+                      <Image src="/icon.jpeg" alt="" width={32} height={32} className="size-8" />
+                    </span>
+                  </div>
 
-                  {e.location && (
-                    <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-400">
-                      <MapPin className="size-3" /> {e.location}
-                    </p>
-                  )}
+                  {/* right: what you did */}
+                  <div>
+                    <h3 className="font-display text-2xl font-semibold leading-snug text-white md:text-3xl">
+                      {e.role}
+                    </h3>
 
-                  <hr className="my-4 border-[#2b3447]" />
-
-                  
-                  <ul className="space-y-3 text-sm leading-relaxed text-slate-300">
-                    {e.points.map((p) => (
-                      <li key={p} className="flex gap-3">
-                        <span className="mt-1 grid size-4 shrink-0 place-items-center rounded bg-brand text-emerald-300">
-                          <ArrowRight className="size-3" />
-                        </span>
-                        <span>
+                    <ul className="mt-5 list-disc space-y-3 pl-5 text-sm leading-relaxed text-white/70 marker:text-white/40">
+                      {e.points.map((p) => (
+                        <li key={p}>
                           <RichText text={p} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                        </li>
+                      ))}
+                    </ul>
 
-                  
-                  {e.tags && (
-                    <>
-                      <hr className="my-4 border-[#2b3447]" />
-                      <div className="flex flex-wrap gap-2">
-                        {e.tags.map((t) => (
-                          <span
-                            key={t}
-                            className="rounded-md border border-[#2b3447] bg-[#232b3d] px-2 py-1 font-mono text-[11px] text-slate-300"
-                          >
-                            {t}
-                          </span>
-                        ))}
+                    {e.tags && (
+                      <div className="mt-6">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/40">
+                          Stack
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {e.tags.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/80"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                    </>
-                  )}
-                </article>
-              </Reveal>
-            </li>
-          );
-        })}
-      </ol>
-    </SharedUI>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      {/* dot nav */}
+      {experience.length > 1 && (
+        <div className="absolute right-4 top-1/2 z-10 hidden -translate-y-1/2 flex-col gap-2 md:flex">
+          {experience.map((e, i) => (
+            <button
+              key={e.id}
+              type="button"
+              aria-label={`Go to ${e.role}`}
+              onClick={() => {
+                touch();
+                scrollToIndex(i);
+              }}
+              className={`h-2 w-2 rounded-full transition-all ${
+                active === i ? "scale-125 bg-white" : "bg-white/30 hover:bg-white/60"
+              }`}
+            />
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
