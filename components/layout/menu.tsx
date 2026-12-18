@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 const MESSAGES = [
   "Greetings",
   "You found me!",
-  "I'm Arnold, a full-stack developer from Nairobi.",
+  "I'm Arnold, a full-stack developer from Nyeri.",
   "Swipe to ask me anything.",
 ];
 
