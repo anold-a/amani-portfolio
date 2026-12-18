@@ -1,12 +1,15 @@
+"use client"
+
 import { ArrowRight } from "lucide-react";
-import { useRouter } from "next/navigation";
+
 import { useRef, useState } from "react";
+import { usePanel } from "../panels/panel-context";
 
 
-const SWIPE_HREF = "/contact";
-const SWIPE_LABEL = "Swipe to say hi";
+
+const SWIPE_LABEL = "Swipe to ask";
 export default function SwipeButton() {
-  const router = useRouter();
+const { open } = usePanel();
   const trackRef = useRef<HTMLDivElement>(null);
   const startX = useRef(0);
   const [x, setX] = useState(0);
@@ -18,7 +21,8 @@ export default function SwipeButton() {
     setDragging(false);
     if (x >= maxX() * 0.8) {
       setX(maxX());
-      router.push(SWIPE_HREF);
+     open("ask")
+      setTimeout(() => setX(0), 400);
     } else {
       setX(0);
     }
@@ -49,7 +53,8 @@ export default function SwipeButton() {
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            router.push(SWIPE_HREF);
+            open("ask");
+            setX(0);
           }
         }}
         style={{ transform: `translateX(${x}px)` }}

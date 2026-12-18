@@ -8,6 +8,8 @@ import Contact from "../homepage/Contact";
 import Projects from "../homepage/Projects";
 import Certificates from "../homepage/Certs";
 import { usePanel, type PanelId } from "./panel-context";
+import Ask from "./ask";
+
 
 
 const PANELS: Record<PanelId, ComponentType> = {
@@ -16,6 +18,7 @@ const PANELS: Record<PanelId, ComponentType> = {
   contact: Contact,
   projects: Projects,
   certificates: Certificates,
+    ask: Ask,
 };
 
 export default function PanelOverlay() {
@@ -46,11 +49,14 @@ export default function PanelOverlay() {
       }`}
     >
       <button
-        type="button"
-        aria-label="Close"
-        onClick={close}
-        className="fixed right-6 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-neutral-900 text-white transition-colors hover:bg-neutral-700"
-      >
+  type="button"
+  aria-label="Close"
+  onClick={(e) => {
+    e.stopPropagation();
+    close();
+  }}
+  className="fixed right-6 top-6 z-100 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-neutral-900 text-white transition-colors hover:bg-neutral-700"
+>
         <X className="h-4 w-4" />
       </button>
 

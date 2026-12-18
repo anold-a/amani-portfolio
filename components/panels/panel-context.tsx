@@ -7,7 +7,8 @@ export type PanelId =
   | "experience"
   | "contact"
   | "projects"
-  | "certificates";
+  | "certificates"
+  | "ask";
 
 type Ctx = {
   active: PanelId | null;
