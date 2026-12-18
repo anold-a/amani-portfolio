@@ -16,7 +16,7 @@ type NavLink =
   | { label: string; icon: LucideIcon; panel: PanelId } 
   | { label: string; icon: LucideIcon; file: string }; 
 
-const navGroups: { title: string; links: NavLink[] }[] = [
+export const navGroups: { title: string; links: NavLink[] }[] = [
   {
     title: "Personal",
     links: [
@@ -36,7 +36,7 @@ const navGroups: { title: string; links: NavLink[] }[] = [
     title: "Behind the Scenes",
     links: [
       { label: "CV", file: "/cv.pdf", icon: Backpack }, 
-      { label: "Resume", file: "/resume.pdf", icon: FileText }, 
+      { label: "Resume", file: "#", icon: FileText }, 
     ],
   },
 ];
@@ -45,7 +45,7 @@ const linkClass =
   "flex items-center gap-2.5 text-sm text-white/70 transition-colors hover:text-white";
 
 export function SidebarNav() {
-  const { active, open } = usePanel(); // hook goes inside the component
+  const { active, open } = usePanel();
 
   return (
     <nav
