@@ -1,2 +1,5 @@
 allowBuilds:
+  protobufjs: false
   unrs-resolver: false
+minimumReleaseAgeExclude:
+  - '@google/genai@3.11.1'

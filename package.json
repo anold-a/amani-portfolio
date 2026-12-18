@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "NODE_OPTIONS=\"--dns-result-order=ipv4first --no-network-family-autoselection\" next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@google/genai": "^3.11.1",
     "@vercel/analytics": "^2.0.1",
     "canvas-confetti": "^1.9.4",
     "lucide-react": "^1.49.0",

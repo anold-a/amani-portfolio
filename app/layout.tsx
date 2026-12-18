@@ -4,6 +4,7 @@ import "./globals.css";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { PanelProvider } from "@/components/panels/panel-context";
 import PanelOverlay from "@/components/panels/panel-overlay";
+import { MobileNav } from "@/components/layout/nav-links";
 
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" });   
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });               
@@ -29,6 +30,7 @@ export default function RootLayout({ children }:{children: React.ReactNode}) {
       <body className="font-sans antialiased">
         <PanelProvider>
  <SidebarNav />
+ <MobileNav />
         {children}
         <PanelOverlay />
         </PanelProvider>
