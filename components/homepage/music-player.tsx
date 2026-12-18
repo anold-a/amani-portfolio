@@ -6,13 +6,13 @@ import { Minus, Pause, Play, Plus, SkipBack, SkipForward } from "lucide-react";
 
 type Track = { title: string; artist: string; cover?: string; src?: string };
 
-// put your own files in /public/music
+
 const tracks: Track[] = [
   {
-    title: "Birds of a feather",
-    artist: "Billie Eilish",
-    cover: "/music/cover.jpg",
-    src: "/music/birds-of-a-feather.mp3",
+    title: "Hi,I am Amani",
+    artist: "Arnold Amani",
+    cover: "/profile.png",
+    src: "/music/amani-introduction.mp3",
   },
 ];
 
@@ -58,7 +58,7 @@ export default function MusicPlayer() {
   return (
     <div className="fixed bottom-4 left-4 z-20 hidden md:block">
       <div className="relative flex items-center">
-        {/* album cover (click to expand when minimized) */}
+       
         <button
           type="button"
           aria-label={minimized ? "Expand player" : "Album cover"}
@@ -73,12 +73,12 @@ export default function MusicPlayer() {
         </button>
 
         {minimized ? (
-          /* minimized: small pill with just the bars */
+        
           <div className="relative -ml-3 flex h-9 items-center rounded-r-xl border border-white/10 bg-neutral-900/90 pl-6 pr-5 backdrop-blur">
             <Bars playing={playing} />
           </div>
         ) : (
-          /* expanded: full player */
+        
           <div className="relative -ml-3 flex h-13 w-75 items-center gap-3 overflow-hidden rounded-r-xl border border-white/10 bg-neutral-900/90 pl-6 pr-3 backdrop-blur">
             <Bars playing={playing} />
 
