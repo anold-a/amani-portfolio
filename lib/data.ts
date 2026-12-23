@@ -168,7 +168,7 @@ export const certs: Cert[] = [
     issuer: "freeCodeCamp",
     date: "Oct 2026",                 
     hours: "Approx. 300 hours",       
-    logo: "/freeCodeCamp.jpeg",
+    logo: "/freecodecamp_certificate_amani_arnold.jpeg",
     certificateUrl:"https://www.freecodecamp.org/certification/fcce8ca3bd4-ebf4-4076-8132-a329d974b0e2/javascript-v9",
     verifyUrl:"https://www.freecodecamp.org/certification/fcce8ca3bd4-ebf4-4076-8132-a329d974b0e2/javascript-v9"  
   },
@@ -177,7 +177,7 @@ export const certs: Cert[] = [
     issuer: "Scrimba",
     date: "Oct 2026",                          
     hours: "4.3 hours · 61 lessons",          
-    logo: "/scrimba.jpeg",
+    logo: "/scrimba_certificate_amani_arnold.jpeg",
     certificateUrl:"https://scrimba.com/u4159900:certs;cert2ffentAFMUNriXCWySHVArQw3SbH67FfzLuhre2W3z6JtX",
     verifyUrl:"https://scrimba.com/u4159900:certs;cert2ffentAFMUNriXCWySHVArQw3SbH67FfzLuhre2W3z6JtX" 
    
@@ -187,7 +187,7 @@ export const certs: Cert[] = [
     issuer: "Scrimba",
     date: "Sep 2026",                          
     hours: "1.4 hours · 22 lessons",           
-    logo: "/scrimba.jpeg", 
+    logo: "/scrimba_nestjs_certificate_amani_arnold.jpeg", 
     certificateUrl:"https://scrimba.com/u4159900:certs;cert29m6quprvaPdBmTAxqJt3k6vSht7RAT6E1dChQnYYjBeD",
     verifyUrl:"https://scrimba.com/u4159900:certs;cert29m6quprvaPdBmTAxqJt3k6vSht7RAT6E1dChQnYYjBeD"          
   },
@@ -195,9 +195,18 @@ export const certs: Cert[] = [
     title: "Technology Software Development Job Simulation", 
     issuer: "Citi · Forage",                                   
     date: "Sep 2026",                                         
-    logo: "/citi.jpeg",
+    logo: "/citi_forage_certificate_amani_arnold.jpeg",
     certificateUrl:"https://www.theforage.com/simulations/citi/software-development-dlxt/completed",
     verifyUrl:"https://www.theforage.com/simulations/citi/software-development-dlxt/completed"
+  },
+  {
+    title: "Front-End Development Libraries Certification",
+    issuer: "freeCodeCamp",
+    date: "Dec 2026",                 
+    hours: "Approx. 300 hours",       
+    logo: "/freecodecamp_front_end_certificate_amani_arnold.jpeg",
+    certificateUrl:"https://www.freecodecamp.org/certification/fcce8ca3bd4-ebf4-4076-8132-a329d974b0e2/front-end-development-libraries-v9",
+    verifyUrl:"https://www.freecodecamp.org/certification/fcce8ca3bd4-ebf4-4076-8132-a329d974b0e2/front-end-development-libraries-v9"  
   },
 ];
 
