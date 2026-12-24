@@ -70,7 +70,7 @@ export function SidebarNav() {
                       type="button"
                       onClick={() => open(link.panel)}
                       aria-current={isActive ? "page" : undefined}
-                      className={`${linkClass} ${isActive ? "!text-white" : ""}`}
+                      className={`${linkClass} ${isActive ? "text-white!" : ""}`}
                     >
                       <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                       {link.label}
