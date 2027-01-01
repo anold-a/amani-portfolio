@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowLeft, Check, MessageCircle } from "lucide-react";
-import SharedUI from "@/components/layout/SharedUI";
+
 import CopyEmail from "@/components/homepage/CopyEmail";
 import { profile } from "@/lib/data";
 
@@ -112,11 +112,7 @@ export default function Contact() {
   const current = questions[step];
 
   return (
-    <SharedUI
-      id="contact"
-      index={<p className="text-2xl font-bold text-white">Contact</p>}
-      scramble
-      title={<span className="text-sm text-slate-400">Get in touch</span>}
+    <section
     >
       <div className="grid items-center gap-10 md:grid-cols-2">
         <div>
@@ -288,6 +284,6 @@ export default function Contact() {
           </div>
         </div>
       </div>
-    </SharedUI>
+    </section>
   );
 }

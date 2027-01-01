@@ -116,7 +116,7 @@ export function MobileNav() {
                                 setOpen(false);
                                 openPanel(link.panel);
                               }}
-                              className={`${linkClass} ${isActive ? "!text-white" : ""}`}
+                              className={`${linkClass} ${isActive ? "text-white!" : ""}`}
                             >
                               <Icon className="h-4 w-4" aria-hidden="true" />
                               {link.label}

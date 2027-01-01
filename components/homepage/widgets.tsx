@@ -65,14 +65,18 @@ export default function Widgets() {
       </p>
 
       <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-neutral-900/90 p-2.5 backdrop-blur">
-        <span
-          aria-hidden="true"
-          className="h-10 w-10 shrink-0 rounded-lg border border-white/10"
-          style={{
-            background:
-              "linear-gradient(to bottom, #000 0 28%, #fff 28% 34%, #b00 34% 66%, #fff 66% 72%, #060 72%)",
-          }}
-        />
+<span
+  aria-hidden="true"
+  className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10"
+>
+  <span
+    className="h-6 w-7 "
+    style={{
+      background:
+        "linear-gradient(to bottom, #000 0 28%, #fff 28% 34%, #b00 34% 66%, #fff 66% 72%, #060 72%)",
+    }}
+  />
+</span>
         <div>
           <p className="flex items-center gap-2 text-xs text-white">
             {date}

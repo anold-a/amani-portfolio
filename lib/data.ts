@@ -129,6 +129,7 @@ year:string;
 export const projects: Project[] = [
   { name: "Job Pulse",year:"2026",image: "/job-pulse.jpeg", desc: "Job application tracker with a user-friendly UI, filters and charts.", stack: ["Next.js", "Tailwind"],href: "https://job-pulse-psi-seven.vercel.app/",github:"https://github.com/anold-a/job-pulse.git"},
   { name: "SmartSeason",year:"2026",image: "/smart-season.jpeg", desc: "Role-based crop field monitoring system.", stack: ["Next.js", "Prisma", "TypeScript"], href: "https://farm-flow-mu.vercel.app/",github:"https://github.com/anold-a/farm-flow.git"},
+  { name: "Portfolio",year:"2026",image: "/website.png", desc: "Hosted website showcasing my coding journey.", stack: ["Next.js", "TailwindCSS","Gemini API"], href: "https://amani-arnold.vercel.app/",github:"https://github.com/anold-a/amani-portfolio"},
   { name: "Agri-online-marketplace",year:"2025",image: "/market-place.jpeg", desc: "An online market place where farmers can search,market, negotiate and trade  agriculture equipments", stack: ["Next.js", "Prisma","PostgreSQL", "TypeScript"], href: "https://farm-flow-mu.vercel.app/",github:"https://github.com/anold-a/tractor-online-store"},
   { name: "School-management-system",year:"2024",image: "/ikonex.jpeg", desc: "A school system built for managing students, class streams, subjects, scores and generating PDF report cards.", stack: ["HTML","CSS", "JavaScript", "Node.js + Express.js","MySQL"], href: "https://github.com/anold-a/ikonex-school-management-application-",github:"https://github.com/anold-a/ikonex-school-management-application-"},
   
@@ -168,7 +169,7 @@ export const certs: Cert[] = [
     issuer: "freeCodeCamp",
     date: "Oct 2026",                 
     hours: "Approx. 300 hours",       
-    logo: "/freeCodeCamp.jpeg",
+    logo: "/freecodecamp_certificate_amani_arnold.jpeg",
     certificateUrl:"https://www.freecodecamp.org/certification/fcce8ca3bd4-ebf4-4076-8132-a329d974b0e2/javascript-v9",
     verifyUrl:"https://www.freecodecamp.org/certification/fcce8ca3bd4-ebf4-4076-8132-a329d974b0e2/javascript-v9"  
   },
@@ -177,7 +178,7 @@ export const certs: Cert[] = [
     issuer: "Scrimba",
     date: "Oct 2026",                          
     hours: "4.3 hours · 61 lessons",          
-    logo: "/scrimba.jpeg",
+    logo: "/scrimba_certificate_amani_arnold.jpeg",
     certificateUrl:"https://scrimba.com/u4159900:certs;cert2ffentAFMUNriXCWySHVArQw3SbH67FfzLuhre2W3z6JtX",
     verifyUrl:"https://scrimba.com/u4159900:certs;cert2ffentAFMUNriXCWySHVArQw3SbH67FfzLuhre2W3z6JtX" 
    
@@ -187,7 +188,7 @@ export const certs: Cert[] = [
     issuer: "Scrimba",
     date: "Sep 2026",                          
     hours: "1.4 hours · 22 lessons",           
-    logo: "/scrimba.jpeg", 
+    logo: "/scrimba_nestjs_certificate_amani_arnold.jpeg", 
     certificateUrl:"https://scrimba.com/u4159900:certs;cert29m6quprvaPdBmTAxqJt3k6vSht7RAT6E1dChQnYYjBeD",
     verifyUrl:"https://scrimba.com/u4159900:certs;cert29m6quprvaPdBmTAxqJt3k6vSht7RAT6E1dChQnYYjBeD"          
   },
@@ -195,9 +196,18 @@ export const certs: Cert[] = [
     title: "Technology Software Development Job Simulation", 
     issuer: "Citi · Forage",                                   
     date: "Sep 2026",                                         
-    logo: "/citi.jpeg",
+    logo: "/citi_forage_certificate_amani_arnold.jpeg",
     certificateUrl:"https://www.theforage.com/simulations/citi/software-development-dlxt/completed",
     verifyUrl:"https://www.theforage.com/simulations/citi/software-development-dlxt/completed"
+  },
+  {
+    title: "Front-End Development Libraries Certification",
+    issuer: "freeCodeCamp",
+    date: "Dec 2026",                 
+    hours: "Approx. 300 hours",       
+    logo: "/freecodecamp_front_end_certificate_amani_arnold.jpeg",
+    certificateUrl:"https://www.freecodecamp.org/certification/fcce8ca3bd4-ebf4-4076-8132-a329d974b0e2/front-end-development-libraries-v9",
+    verifyUrl:"https://www.freecodecamp.org/certification/fcce8ca3bd4-ebf4-4076-8132-a329d974b0e2/front-end-development-libraries-v9"  
   },
 ];
 
